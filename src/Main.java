@@ -1,11 +1,8 @@
-public class Main{
-    public void main(String[] args){
-        Vertex v1 = new Vertex(0);
-        Vertex v2 = new Vertex(3);
-        Edge e = new Edge(v1, v2);
-
-        System.out.println(e);
-        System.out.println(e.getDestinationVertex());
-        System.out.println(e.getInitialVertex());
+public class Main {
+    public static void main(String[] args) {
+        System.out.println();
+        Experiment exp = new Experiment();
+        exp.runMultipleTests();
+        exp.printResults();
     }
 }
