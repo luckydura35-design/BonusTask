@@ -1,22 +1,22 @@
 public class Edge {
-    private Vertex initialVertex;
-    private Vertex destinationVertex;
+    private Vertex initVertex;
+    private Vertex destVertex;
 
     public Edge(Vertex initial, Vertex destination){
-        initialVertex = initial;
-        destinationVertex = destination;
+        initVertex = initial;
+        destVertex = destination;
     }
 
-    public Vertex getInitialVertex(){
-        return initialVertex;
+    public Vertex getInitVertex(){
+        return initVertex;
     }
 
-    public Vertex getDestinationVertex(){
-        return destinationVertex; 
+    public Vertex getDestVertex(){
+        return destVertex; 
     }
 
     @Override
     public String toString(){
-        return initialVertex + " -> " + destinationVertex;
+        return initVertex + " -> " + destVertex;
     }
 }
