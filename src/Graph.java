@@ -86,7 +86,7 @@ public class Graph{
         visited.add(start);
         queue.add(start);
 
-        System.out.print("BFS from " + start + ":");
+        System.out.print("BFS from " + start + ": ");
         while (!queue.isEmpty()){
             Vertex current = queue.poll();
             System.out.print(current + " ");
@@ -110,16 +110,16 @@ public class Graph{
 
         Set<Vertex> visited = new HashSet<>();
         System.out.print("DFS from " + start + ": ");
-        dfsLoudHelper(start, visited);
+        dfsHelper(start, visited);
         System.out.println();
     }
-    private void dfsLoudHelper(Vertex current, Set<Vertex> visited) {
+    private void dfsHelper(Vertex current, Set<Vertex> visited) {
         visited.add(current);
         System.out.print(current + " ");
 
         for (Vertex neighbor : adjacencyList.get(current)) {
             if (!visited.contains(neighbor)) {
-                dfsLoudHelper(neighbor, visited);
+                dfsHelper(neighbor, visited);
             }
         }
     }
