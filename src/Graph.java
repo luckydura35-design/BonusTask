@@ -48,6 +48,32 @@ public class Graph{
         }
     }
 
+
+
+    public void bfsQuiet(int startId){
+        Vertex start = findVertex(startId);
+        if (start == null){
+            System.out.println("System couldnt find a Vertex");
+            return;
+        }
+
+        Set<Vertex> visited = new HashSet<>();
+        Queue<Vertex> queue = new LinkedList<>();
+
+        visited.add(start);
+        queue.add(start);
+
+        while(!queue.isEmpty()){
+            Vertex current = queue.poll();
+            for (Vertex neighbour: adjacencyList.get(current)){
+                if(!visited.contains(neighbour)){
+                    visited.add(neighbour);
+                    queue.add(neighbour);
+                }
+            }
+        }
+    }
+
     public void bfs (int startId){
         Vertex start = findVertex(startId);
         if(start == null){
@@ -60,10 +86,10 @@ public class Graph{
         visited.add(start);
         queue.add(start);
 
-        // System.out.print("BFS from " + start + ":");
+        System.out.print("BFS from " + start + ":");
         while (!queue.isEmpty()){
             Vertex current = queue.poll();
-            // System.out.print(current + " ");
+            System.out.print(current + " ");
             
             for(Vertex neighbour : adjacencyList.get(current)){
                 if(!visited.contains(neighbour)){
@@ -83,17 +109,37 @@ public class Graph{
         }
 
         Set<Vertex> visited = new HashSet<>();
-        // System.out.print("DFS from " + start + ": ");
-        dfsHelper(start, visited);
+        System.out.print("DFS from " + start + ": ");
+        dfsLoudHelper(start, visited);
         System.out.println();
     }
-    private void dfsHelper(Vertex current, Set<Vertex> visited) {
+    private void dfsLoudHelper(Vertex current, Set<Vertex> visited) {
         visited.add(current);
-        // System.out.print(current + " ");
+        System.out.print(current + " ");
 
         for (Vertex neighbor : adjacencyList.get(current)) {
             if (!visited.contains(neighbor)) {
-                dfsHelper(neighbor, visited);
+                dfsLoudHelper(neighbor, visited);
+            }
+        }
+    }
+
+
+    public void dfsQuiet (int startId){
+        Vertex start = findVertex(startId);
+        if(start == null){
+            System.out.println("System couldnt find a Vertex");
+            return;
+        }
+
+        Set<Vertex> visited = new HashSet<>();
+        dfsQuietHelper(start, visited);
+    }
+    private void dfsQuietHelper(Vertex current, Set<Vertex> visited) {
+        visited.add(current);
+        for (Vertex neighbor : adjacencyList.get(current)) {
+            if (!visited.contains(neighbor)) {
+                dfsQuietHelper(neighbor, visited);
             }
         }
     }

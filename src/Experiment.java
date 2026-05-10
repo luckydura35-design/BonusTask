@@ -10,16 +10,18 @@ public class Experiment {
         dfsTimes = new long[sizes.length];
     }
 
-    public void runTraversals(Graph g, int index) {
+    public void runTraversals(Graph g, int index, boolean showOrder) {
         long start, end;
 
         start = System.nanoTime();
-        g.bfs(0);
+        if(showOrder) g.bfs(0);
+        else g.bfsQuiet(0);
         end = System.nanoTime();
         bfsTimes[index] = end - start;
 
         start = System.nanoTime();
-        g.dfs(0);
+        if(showOrder) g.dfs(0);
+        else g.dfsQuiet(0);
         end = System.nanoTime();
         dfsTimes[index] = end - start;
     }
@@ -30,7 +32,9 @@ public class Experiment {
             System.out.println("=== Testing graph with " + size + " vertices ===");
 
             Graph g = buildRandomGraph(size);
-            runTraversals(g, i);
+            boolean showOrder = (size<=10);
+            if (showOrder) g.printGraph(); 
+            runTraversals(g, i, showOrder);
         }
     }
 
