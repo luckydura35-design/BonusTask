@@ -1,10 +1,16 @@
 public class Edge {
     private Vertex initVertex;
     private Vertex destVertex;
+    private int weight;
 
-    public Edge(Vertex initial, Vertex destination){
+    public Edge(Vertex initial, Vertex destination, int weight){
         initVertex = initial;
         destVertex = destination;
+        this.weight = weight;
+    }
+
+    public Edge(Vertex initial, Vertex destination){
+        this(initial, destination, 1);
     }
 
     public Vertex getInitVertex(){
@@ -15,8 +21,12 @@ public class Edge {
         return destVertex; 
     }
 
+    public int getWeight(){
+        return weight;
+    }
+
     @Override
     public String toString(){
-        return initVertex + " -> " + destVertex;
+        return initVertex + " -> " + destVertex + " (" + weight + ")";
     }
 }
